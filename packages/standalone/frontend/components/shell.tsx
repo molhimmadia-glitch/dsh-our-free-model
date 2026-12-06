@@ -134,10 +134,11 @@ export function ThemeToggle() {
 
 /** 语言随 localStorage 持久化并由 switchLocale 重载页面，无需响应式状态。 */
 export function LangToggle() {
-  const next = locale() === 'zh' ? 'en' : 'zh'
-  const label = next === 'en' ? t('nav.switchToEnglish') : t('nav.switchToChinese')
+  const cur = locale()
+  const next = cur === 'zh' ? 'en' : cur === 'en' ? 'ar' : 'zh'
+  const label = next === 'en' ? t('nav.switchToEnglish') : next === 'ar' ? 'التبديل إلى العربية' : t('nav.switchToChinese')
   return <Button variant="ghost" className="lang-toggle" aria-label={label} title={label} onClick={() => switchLocale(next)}>
-    <span className={next === 'en' ? undefined : 'lang-toggle-cn'} aria-hidden="true">{next === 'en' ? 'EN' : '中'}</span>
+    <span className={next === 'zh' ? 'lang-toggle-cn' : undefined} aria-hidden="true">{next === 'en' ? 'EN' : next === 'ar' ? 'عر' : '中'}</span>
   </Button>
 }
 
